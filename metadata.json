@@ -1,0 +1,5 @@
+{
+  "name": "Scent Persona: AI Perfume Creator",
+  "description": "An application that analyzes your personality using the Big Five model to generate a unique perfume profile, complete with a custom scent story. Users can customize their bottle, size, and name to create a truly personal fragrance experience.",
+  "requestFramePermissions": []
+}
