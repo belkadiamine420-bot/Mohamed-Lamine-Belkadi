@@ -1,4 +1,3 @@
-
 import React from 'react';
 import type { Language } from '../types';
 
@@ -8,19 +7,35 @@ interface LanguageSwitcherProps {
 }
 
 export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ currentLang, setLang }) => {
-  const switchLanguage = () => {
-    const newLang = currentLang === 'en' ? 'ar' : 'en';
-    setLang(newLang);
-    document.documentElement.lang = newLang;
-    document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+  
+  const handleSwitch = (lang: Language) => {
+    if (lang === currentLang) return;
+    setLang(lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   };
 
   return (
-    <button
-      onClick={switchLanguage}
-      className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-800 transition-colors"
-    >
-      {currentLang === 'en' ? 'العربية' : 'English'}
-    </button>
+    <div className="flex items-center gap-4">
+      <button
+        onClick={() => handleSwitch('en')}
+        aria-pressed={currentLang === 'en'}
+        className={`relative text-sm font-bold transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[--accent-gold] rounded-sm p-1
+          ${currentLang === 'en' ? 'text-[--accent-gold]' : 'text-[--text-secondary] hover:text-[--text-primary]'}`}
+      >
+        EN
+        {currentLang === 'en' && <span className="absolute bottom-0 left-1 right-1 h-0.5 bg-[--accent-gold] rounded-full"></span>}
+      </button>
+
+      <button
+        onClick={() => handleSwitch('ar')}
+        aria-pressed={currentLang === 'ar'}
+        className={`relative text-sm font-bold transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[--accent-gold] rounded-sm p-1
+          ${currentLang === 'ar' ? 'text-[--accent-gold]' : 'text-[--text-secondary] hover:text-[--text-primary]'}`}
+      >
+        AR
+        {currentLang === 'ar' && <span className="absolute bottom-0 left-1 right-1 h-0.5 bg-[--accent-gold] rounded-full"></span>}
+      </button>
+    </div>
   );
 };

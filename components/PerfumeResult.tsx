@@ -1,26 +1,27 @@
-
 import React, { useState } from 'react';
 import type { Language, PerfumeData, CustomizationState } from '../types';
 import { useLocalization } from '../hooks/useLocalization';
-import { bottleDesigns } from '../constants';
+import { FallbackBottle } from './FallbackBottle';
 
 interface PerfumeResultProps {
   language: Language;
   data: PerfumeData;
+  bottleDesign: string | null;
+  isBottleLoading: boolean;
   onConfirm: (customization: CustomizationState) => void;
+  onRegenerateBottle: () => void;
 }
 
 const SectionCard: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-    <div className="bg-white/60 backdrop-blur-sm p-6 rounded-lg shadow-md border border-gray-200/50">
-        <h3 className="text-2xl font-bold font-serif text-amber-900 mb-3">{title}</h3>
+    <div className="bg-[--bg-secondary] backdrop-blur-xl p-6 rounded-lg shadow-2xl border border-[--border-color]">
+        <h3 className="text-3xl font-serif text-[--text-primary] mb-3">{title}</h3>
         {children}
     </div>
 );
 
-export const PerfumeResult: React.FC<PerfumeResultProps> = ({ language, data, onConfirm }) => {
+export const PerfumeResult: React.FC<PerfumeResultProps> = ({ language, data, bottleDesign, isBottleLoading, onConfirm, onRegenerateBottle }) => {
   const { t } = useLocalization(language);
   const [customization, setCustomization] = useState<CustomizationState>({
-    bottle: 0,
     size: '100ml',
     name: data.suggestedNames[0][language] || '',
   });
@@ -36,59 +37,87 @@ export const PerfumeResult: React.FC<PerfumeResultProps> = ({ language, data, on
   return (
     <div className="w-full max-w-5xl mx-auto p-4 sm:p-6 space-y-8 animate-fade-in">
         <div className="text-center">
-            <h2 className="text-4xl font-bold font-serif text-gray-800">{t('resultsTitle')}</h2>
+            <h2 className="text-5xl font-serif text-[--text-primary]">{t('resultsTitle')}</h2>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
             <SectionCard title={t('perfumeProfile')}>
-                <p className="text-gray-700 leading-relaxed">{data.profile[language]}</p>
+                <p className="text-[--text-secondary] text-lg leading-relaxed">{data.profile[language]}</p>
             </SectionCard>
             <SectionCard title={t('perfumeStory')}>
-                <p className="text-gray-700 leading-relaxed italic">{data.story[language]}</p>
+                <p className="text-[--text-secondary] text-lg leading-relaxed italic">{data.story[language]}</p>
             </SectionCard>
         </div>
 
-        <div className="bg-white/60 backdrop-blur-sm p-6 rounded-lg shadow-lg border border-gray-200/50">
-            <h2 className="text-3xl font-bold font-serif text-center text-gray-800 mb-6">{t('customizeTitle')}</h2>
+        {data.secretRecipe && (
+            <SectionCard title={t('perfumerNotes')}>
+                <div className="space-y-2 text-[--text-secondary]">
+                    {data.secretRecipe.map((item, index) => (
+                        <div key={index} className="flex justify-between items-baseline border-b border-dashed border-[--border-color] py-1 font-sans">
+                            <span className="text-base text-[--text-primary]">{item.ingredient}</span>
+                            <span className="font-mono text-sm">{item.concentration.toFixed(2)}%</span>
+                        </div>
+                    ))}
+                </div>
+                <p className="text-xs text-center mt-4 text-[--text-secondary]/70 italic">
+                    Confidential formula for master perfumer use only. Total concentration must equal 100%.
+                </p>
+            </SectionCard>
+        )}
+
+        <div className="bg-[--bg-secondary] backdrop-blur-xl p-6 rounded-lg shadow-2xl border border-[--border-color]">
+            <h2 className="text-4xl font-serif text-center text-[--text-primary] mb-6">{t('customizeTitle')}</h2>
             <div className="grid md:grid-cols-2 gap-8 items-center">
-                {/* Bottle Selection */}
-                <div>
-                    <h3 className="text-xl font-semibold mb-4 text-center">{t('bottleSelection')}</h3>
-                    <div className="flex justify-center items-center mb-4">
-                        <img src={bottleDesigns[customization.bottle]} alt="Perfume Bottle" className="h-48 transition-transform duration-300" />
-                    </div>
-                    <div className="flex justify-center gap-3">
-                        {bottleDesigns.map((bottle, index) => (
-                            <button key={index} onClick={() => setCustomization(p => ({ ...p, bottle: index }))} 
-                                    className={`w-16 h-16 rounded-md p-1 border-2 transition-all ${customization.bottle === index ? 'border-amber-800 scale-110' : 'border-gray-200'}`}>
-                                <img src={bottle} alt={`Bottle ${index + 1}`} className="w-full h-full object-contain" />
-                            </button>
-                        ))}
+                {/* Bottle Display */}
+                <div className="flex flex-col items-center justify-center">
+                    <h3 className="text-2xl font-serif mb-4 text-center text-[--text-primary]">{t('yourBottle')}</h3>
+                    <div className="flex flex-col justify-center items-center min-h-[16rem]">
+                        {isBottleLoading ? (
+                            <div className="h-64 w-48 bg-black/20 rounded-lg animate-pulse border border-[--border-color]"></div>
+                        ) : bottleDesign ? (
+                            <img
+                                key={bottleDesign}
+                                src={bottleDesign}
+                                alt="Your custom perfume bottle"
+                                className="h-64 object-contain animate-fade-in-fast"
+                                style={{ filter: 'drop-shadow(0 10px 25px rgba(0,0,0,0.5))' }}
+                            />
+                        ) : (
+                            <div className="flex flex-col items-center">
+                                <FallbackBottle language={language} />
+                                <button 
+                                    onClick={onRegenerateBottle}
+                                    className="mt-2 text-sm bg-white/10 border border-[--border-color] text-[--text-secondary] px-4 py-1 rounded-full hover:border-[--accent-gold] hover:text-[--text-primary] transition-colors"
+                                >
+                                    {t('regenerateBottle')}
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
 
                 {/* Size and Name */}
                 <div className="space-y-6">
                     <div>
-                        <h3 className="text-xl font-semibold mb-3 text-center">{t('sizeSelection')}</h3>
+                        <h3 className="text-2xl font-serif mb-3 text-center text-[--text-primary]">{t('sizeSelection')}</h3>
                         <div className="flex justify-center gap-4">
                             {['50ml', '100ml'].map(size => (
                                 <button key={size} onClick={() => setCustomization(p => ({ ...p, size: size as '50ml' | '100ml' }))}
-                                        className={`px-6 py-2 rounded-full font-medium transition-colors ${customization.size === size ? 'bg-amber-800 text-white' : 'bg-gray-200 text-gray-700'}`}>
+                                        className={`px-6 py-2 rounded-full font-bold transition-all w-28 border ${customization.size === size ? 'bg-[--accent-gold] text-black border-transparent' : 'bg-transparent text-[--text-secondary] border-[--border-color] hover:border-[--accent-gold] hover:text-[--text-primary]'}`}>
                                     {size}
                                 </button>
                             ))}
                         </div>
                     </div>
                     <div>
-                        <h3 className="text-xl font-semibold mb-3 text-center">{t('nameYourScent')}</h3>
+                        <h3 className="text-2xl font-serif mb-3 text-center text-[--text-primary]">{t('nameYourScent')}</h3>
                         <input type="text" value={customization.name} onChange={e => setCustomization(p => ({ ...p, name: e.target.value }))}
-                               className="w-full px-4 py-2 border border-gray-300 rounded-md text-center focus:ring-2 focus:ring-amber-800"
+                               className="w-full px-4 py-2 bg-white/10 border border-[--border-color] rounded-md text-center text-[--text-primary] focus:ring-2 focus:ring-[--accent-gold] focus:border-[--accent-gold]"
                                placeholder={t('placeholderName')} />
                         <div className="flex flex-wrap justify-center gap-2 mt-3">
                             {data.suggestedNames.map((name, index) => (
                                 <button key={index} onClick={() => setCustomization(p => ({...p, name: name[language]}))}
-                                    className="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full hover:bg-amber-200 transition-colors">
+                                    className="text-xs border border-[--border-color] text-[--text-secondary] px-3 py-1 rounded-full hover:border-[--accent-gold] hover:text-[--text-primary] transition-colors">
                                     {name[language]}
                                 </button>
                             ))}
@@ -99,7 +128,7 @@ export const PerfumeResult: React.FC<PerfumeResultProps> = ({ language, data, on
         </div>
 
         <div className="text-center pt-4">
-            <button onClick={handleConfirm} className="bg-amber-800 text-white font-bold py-3 px-10 rounded-full hover:bg-amber-900 transition-transform transform hover:scale-105 shadow-lg">
+            <button onClick={handleConfirm} className="bg-[--accent-gold] text-black font-bold text-lg py-3 px-12 rounded-full hover:bg-[--accent-gold-hover] transition-all transform hover:scale-105 shadow-lg disabled:bg-gray-600 disabled:cursor-wait disabled:scale-100 disabled:text-gray-400">
                 {t('confirmOrder')}
             </button>
         </div>

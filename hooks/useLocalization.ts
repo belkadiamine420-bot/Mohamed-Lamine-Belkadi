@@ -1,4 +1,3 @@
-
 import { useCallback } from 'react';
 import type { Language } from '../types';
 
@@ -21,8 +20,10 @@ const translations = {
     resultsTitle: "Your Scent Persona is Ready!",
     perfumeProfile: "Perfume Profile",
     perfumeStory: "Your Scent's Story",
+    perfumerNotes: "Artisan's Formula (For Production Only)",
     customizeTitle: "Customize Your Creation",
     bottleSelection: "Choose Your Bottle",
+    yourBottle: "Your Bespoke Bottle",
     sizeSelection: "Select Size",
     nameYourScent: "Name Your Scent",
     placeholderName: "e.g., 'Midnight Bloom'",
@@ -33,6 +34,15 @@ const translations = {
     startOver: "Create Another",
     agree: "Agree",
     disagree: "Disagree",
+    previousQuestion: "Previous Question",
+    goHome: "Go to homepage",
+    aboutTitle: "About Scent Persona",
+    aboutParagraph1: "Scent Persona is an exploration into the art of fragrance, powered by cutting-edge AI. By analyzing your answers to a personality quiz based on the Big Five model, we generate a completely unique scent profile that reflects your individuality.",
+    aboutParagraph2: "From the poetic scent description and story to the photorealistic bottle design, every element is crafted by Google's Gemini API to provide a deeply personal and immersive experience. Discover the fragrance that tells your story.",
+    createYourScent: "Create Your Scent",
+    aboutLink: "About",
+    bottleGenerationError: "A custom bottle could not be generated at this time. A standard design will be used.",
+    regenerateBottle: "Regenerate Design",
   },
   ar: {
     title: "شخصية العطر",
@@ -52,8 +62,10 @@ const translations = {
     resultsTitle: "شخصيتك العطرية جاهزة!",
     perfumeProfile: "بصمة العطر",
     perfumeStory: "قصة عطرك",
+    perfumerNotes: "صيغة الحرفي (للاستخدام الإنتاجي فقط)",
     customizeTitle: "خصّص إبداعك",
     bottleSelection: "اختر القارورة",
+    yourBottle: "زجاجتك المصممة خصيصًا",
     sizeSelection: "اختر الحجم",
     nameYourScent: "أطلق اسمًا على عطرك",
     placeholderName: "مثال: 'همس الليل'",
@@ -64,6 +76,15 @@ const translations = {
     startOver: "اصنع عطرًا آخر",
     agree: "أوافق",
     disagree: "لا أوافق",
+    previousQuestion: "السؤال السابق",
+    goHome: "الذهاب إلى الصفحة الرئيسية",
+    aboutTitle: "عن شخصية العطر",
+    aboutParagraph1: "شخصية العطر هو استكشاف لفن العطور، مدعوم بأحدث تقنيات الذكاء الاصطناعي. من خلال تحليل إجاباتك على اختبار شخصية يستند إلى نموذج العوامل الخمسة الكبرى، نبتكر بصمة عطرية فريدة تمامًا تعكس شخصيتك.",
+    aboutParagraph2: "من الوصف الشعري للعطر وقصته إلى تصميم الزجاجة الواقعي، كل عنصر تم إبداعه بواسطة واجهة برمجة تطبيقات Gemini من Google لتقديم تجربة شخصية وغامرة بعمق. اكتشف العطر الذي يروي قصتك.",
+    createYourScent: "اصنع عطرك",
+    aboutLink: "عن التطبيق",
+    bottleGenerationError: "تعذر إنشاء تصميم قارورة مخصص في الوقت الحالي. سيتم استخدام تصميم قياسي.",
+    regenerateBottle: "إعادة إنشاء التصميم",
   }
 };
 

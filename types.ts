@@ -1,7 +1,7 @@
 
 export type Language = 'en' | 'ar';
 
-export type AppState = 'quiz' | 'loading' | 'results' | 'confirmation';
+export type AppState = 'quiz' | 'loading' | 'results' | 'confirmation' | 'about';
 
 export type PersonalityScores = {
   O: number;
@@ -24,10 +24,13 @@ export interface PerfumeData {
     en: string;
     ar: string;
   }[];
+  secretRecipe: {
+    ingredient: string;
+    concentration: number;
+  }[];
 }
 
 export interface CustomizationState {
-  bottle: number;
   size: '50ml' | '100ml';
   name: string;
 }
